@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Bench: an AI that tests before it answers</title>
+  <meta name="description" content="Ask what happens if you change a bike, a lock or a pressure cooker. The assistant runs it on a 3D bench, and every number in its answer is checked against the reading.">
+  <meta name="theme-color" content="#1c5a45">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Open Bench">
+  <meta property="og:description" content="An AI that tests before it answers. Any assistant on the web can use the same bench.">
+  <meta property="og:image" content="https://open-bench.vercel.app/img/og.jpg">
+  <meta property="og:url" content="https://open-bench.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip button-sm" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="brand body-4" href="./"><img src="favicon.svg" alt="" width="24" height="24">Open Bench</a>
+    <nav class="title-4" aria-label="Main"><a href="#checked">How answers are checked</a><a href="#borrow">Use it on your site</a><a href="#questions">Questions</a></nav>
+  </header>
+  <main id="main">
+    <div class="desk">
+      <div class="left">
+        <div class="intro">
+          <h1 class="heading-1">An AI that tests<br>before it answers</h1>
+          <p class="title-2 soft">Ask what happens if you change a bike, a lock or a pressure cooker. It runs the test on this bench, and every number in its answer is checked.</p>
+        </div>
+        <section id="assistant" aria-label="Ask the bench">
+          <p id="assistant-status" role="status">Connecting the assistant</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div data-ns-slot="chat"></div>
+            <details class="drawer"><summary class="title-4">AI model settings</summary><div data-ns-slot="settings"></div></details>
+            <details class="drawer"><summary class="title-4">What the assistant is doing</summary><div data-ns-slot="agents"></div></details>
+          </div>
+          <p class="caption-2 soft">Your messages and the bench readings go to the AI provider you connect. Nothing else leaves this page.</p>
+        </section>
+      </div>
+      <div class="right" id="bench">
+        <section class="stage" aria-label="3D model of a bicycle. Drag to turn it.">
+          <div class="tabs" role="group" aria-label="Choose a machine"></div>
+          <div class="tools"><button class="btn white icon" type="button" data-play></button><button class="btn white button-sm" type="button" data-apart></button></div>
+          <div class="answer" role="status" aria-live="polite"></div>
+        </section>
+        <section class="under" aria-label="Change the machine by hand">
+          <div>
+            <div class="controls"></div>
+            <button class="btn plain button-sm" type="button" data-reset disabled>Put it back to normal</button>
+          </div>
+          <div>
+            <div class="seg caption-1" role="group" aria-label="How much detail"><button type="button" data-l="simple">Simple</button><button type="button" data-l="deeper">Deeper</button></div>
+            <div class="how"></div>
+            <ul class="ideas"></ul>
+            <p class="fact caption-2 soft"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="band wrap split" id="checked">
+      <div><h2 class="heading-3">Every answer shows its measurements</h2><p class="body-3 soft">Ask a chatbot about a machine and it writes what sounds right. This one has to run the test first, and you can see each reading it used.</p></div>
+      <dl>
+        <div><dt class="title-3">It runs the test</dt><dd class="body-3">The assistant changes a part on the bench and reads the result. The reading comes from a physics formula. The model cannot edit it.</dd></div>
+        <div><dt class="title-3">You watch it happen</dt><dd class="body-3">The 3D machine changes at the same moment. Turn it round, take it apart, or move the sliders to check for yourself.</dd></div>
+        <div><dt class="title-3">The numbers are compared</dt><dd class="body-3">Plain code reads the finished answer and matches each number to a reading. If one does not match, the page tells you to treat it as a guess.</dd></div>
+      </dl>
+    </section>
+
+    <section class="band tag"><p class="wrap heading-2">A chatbot repeats what people wrote<br>A bench shows what happens when you try</p></section>
+
+    <section class="band wrap split" id="borrow">
+      <div><h2 class="heading-3">Let the assistant on your site use this bench</h2><p class="body-3 soft">A bike shop, a repair club or a science class can add this address to its own assistant. When a visitor asks, their browser runs the real experiment here and brings back the reading, with a link that shows it.</p></div>
+      <div>
+        <div class="address"><code data-address>https://open-bench.vercel.app/open_bench</code><button class="btn main button-md" type="button" data-copy>Copy address</button></div>
+        <dl>
+          <div><dt class="title-3">Run one experiment</dt><dd class="body-3">Change up to three things on one of seven machines and get the reading, the reason and the formula.</dd></div>
+          <div><dt class="title-3">Test every part</dt><dd class="body-3">Change each thing in turn to find what would cause a fault, such as a zip that splits open.</dd></div>
+          <div><dt class="title-3">Read the list</dt><dd class="body-3">See which machines are here and what can be changed on each.</dd></div>
+        </dl>
+        <p class="body-6 soft">Free, open to every site, and with no account. It follows the open agentic web standard, so there is no code to write. <a class="link" href="https://github.com/RachanaB5/open-bench#use-the-bench-from-your-own-site" target="_blank" rel="noopener">Read the steps</a></p>
+      </div>
+    </section>
+
+    <section class="band wrap faq" id="questions">
+      <h2 class="heading-3">Good questions</h2>
+      <details><summary class="title-3">Can it still be wrong?</summary><p class="body-3 soft">Yes. The model picks which test to run and writes the sentences, so it can choose a poor test or explain one badly. It cannot quietly invent a number, because the page checks each one and shows you the readings.</p></details>
+      <details><summary class="title-3">How exact is the physics?</summary><p class="body-3 soft">The pendulum, the gears, the levers and the boiling point follow standard formulas. Spring stiffness, hand force and wear use typical values. Each result says which kind it is.</p></details>
+      <details><summary class="title-3">What can it test?</summary><p class="body-3 soft">Seven machines: a pendulum clock, bicycle gears, a door lock, a pressure cooker, a click pen, a zip and a pair of scissors. For anything else it says that it cannot test it.</p></details>
+      <details><summary class="title-3">What does it cost?</summary><p class="body-3 soft">The bench is free. The assistant uses the AI provider you connect. Some have a free allowance and others charge you.</p></details>
+      <details><summary class="title-3">Where does my key go?</summary><p class="body-3 soft">It is saved in this browser and sent only to the provider you chose. This site has no server that could receive it.</p></details>
+      <details><summary class="title-3">Can I use this to fix a real one?</summary><p class="body-3 soft">Use it to understand what is likely wrong. It is a teaching model, so it cannot see your zip or your bike. Never change or block any part of a real pressure cooker.</p></details>
+    </section>
+
+    <section class="band wrap end"><h2 class="heading-3">Which machine have you always wondered about?</h2><a class="btn main big button-md" href="#main">Ask the bench</a></section>
+  </main>
+  <footer><div class="wrap body-6 soft"><p>Made by Rachana for the Open Agentic Web hackathon</p><ul><li><a class="link" href="privacy.html">Privacy</a></li><li><a class="link" href="terms.html">Terms</a></li><li><a class="link" href="https://github.com/RachanaB5/open-bench" target="_blank" rel="noopener">Source code</a></li></ul></div></footer>
+  <noscript><p class="wrap body-3">The bench draws its machines with JavaScript. Please turn it on to use it.</p></noscript>
+</body>
+</html>

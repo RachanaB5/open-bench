@@ -1,0 +1,70 @@
+{
+  "brand": "Open Bench",
+  "networks": [
+    {
+      "name": "open_bench",
+      "front_man": "bench_assistant",
+      "hocon": "./open_bench.network.json",
+      "description": "Test a physics answer on a real bench: a pendulum clock, bicycle gears, a door lock, a pressure cooker, a click pen, a zip or a pair of scissors.",
+      "tags": ["agentified-website", "education", "physics", "repair"],
+      "sample_queries": [
+        "What if the back gear on my bike had 12 teeth instead of 18?",
+        "My zip closes but splits open behind the slider. What is wrong with it?",
+        "Does a heavier bob make a pendulum clock run slow? Show me.",
+        "Quiz me on the pressure cooker before you tell me the answer.",
+        "Take the lock apart and point at the pins.",
+        "How far would a paper plane fly from my window?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This bench calls no other site. Any site may call this bench."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "open_bench",
+    "front_man": "bench_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1c5a45"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "open_bench",
+        "front_man": "bench_assistant",
+        "aliases": ["open_bench", "bench_assistant"],
+        "url": "open_bench"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_bench", "run_experiment", "test_every_part", "show_on_bench"]
+  }
+}
