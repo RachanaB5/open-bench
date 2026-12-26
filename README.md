@@ -2,9 +2,9 @@
 
 **An AI that tests before it answers.** Ask what happens if you change a bike, a lock or a pressure cooker. The assistant runs the experiment on a 3D bench, and every number in its answer is checked against the reading.
 
-Live site: https://open-bench.vercel.app
+Live site: https://open-bench-gold.vercel.app
 
-Any other site on the open agentic web can use the same bench. Its network address is `https://open-bench.vercel.app/open_bench`.
+Any other site on the open agentic web can use the same bench. Its network address is `https://open-bench-gold.vercel.app/open_bench`.
 
 ## Why
 
@@ -33,7 +33,7 @@ There are seven machines: a pendulum clock, bicycle gears, a door lock, a pressu
 | `test_every_part` | Changes each thing on its own and reads every outcome | Yes |
 | `show_on_bench` | Puts an experiment on the visitor's 3D bench, or takes the machine apart | No, it changes this page |
 
-Each result carries the reading, the normal reading, the reason, the formula, how far to trust it, and a link that opens that exact setup, such as [`/#/bike?rear=12`](https://open-bench.vercel.app/#/bike?rear=12).
+Each result carries the reading, the normal reading, the reason, the formula, how far to trust it, and a link that opens that exact setup, such as [`/#/bike?rear=12`](https://open-bench-gold.vercel.app/#/bike?rear=12).
 
 ## Use the bench from your own site
 
@@ -42,17 +42,17 @@ Your site needs an agent network built with the [agentify website toolkit](https
 1. Check the bench from your side:
 
    ```bash
-   node skills/agentify-website/scripts/check_partner.mjs https://open-bench.vercel.app/open_bench
+   node skills/agentify-website/scripts/check_partner.mjs https://open-bench-gold.vercel.app/open_bench
    ```
 
 2. In your network's `.hocon`, add the address to the `tools` of the agent that will ask, and name it for the consent card:
 
    ```hocon
-   "link_labels": { "https://open-bench.vercel.app/open_bench": "Open Bench" },
-   "tools": ["https://open-bench.vercel.app/open_bench"]
+   "link_labels": { "https://open-bench-gold.vercel.app/open_bench": "Open Bench" },
+   "tools": ["https://open-bench-gold.vercel.app/open_bench"]
    ```
 
-3. In `agent-manifest.json`, add `"https://open-bench.vercel.app"` to `allowed_peers`.
+3. In `agent-manifest.json`, add `"https://open-bench-gold.vercel.app"` to `allowed_peers`.
 4. Tell your agent when to ask, for example: `For a question about how a bike's gears, a lock or a zip works, ask open_bench. Give any numbers the visitor gave.`
 
 Your visitor agrees first, on a card that shows the request. The experiment then runs in their browser, on the model they connected to your site. This site has no server and does not learn who asked.
